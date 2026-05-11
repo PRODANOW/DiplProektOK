@@ -1,0 +1,30 @@
+﻿@model ASPzaMastilo.Data.Booking
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 bg-dark p-4 rounded border border-warning">
+            <h3 class="text-warning mb-4">✏️ Редактирай час</h3>
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="Id" />
+@* 
+                <div class="mb-3">
+                    <label asp-for="ClientName" class="form-label">Клиент</label>
+                    <input asp-for="ClientName" class="form-control" />
+                </div> *@
+
+                <div class="mb-3">
+                    <label asp-for="DateRegister" class="form-label">Дата и час</label>
+                    <input asp-for="DateRegister" class="form-control" type="datetime-local" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TattooModelId" class="form-label">Модел татуировка</label>
+                    <select asp-for="TattooModelId" class="form-select" asp-items="ViewBag.TattooModelId"></select>
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100">Запази промените</button>
+                <a asp-action="Index" class="btn btn-link w-100 mt-2 text-white">Назад към списъка</a>
+            </form>
+        </div>
+    </div>
+</div>

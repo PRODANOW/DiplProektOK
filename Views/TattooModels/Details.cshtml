@@ -1,0 +1,88 @@
+﻿@model ASPzaMastilo.Data.TattooModel
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<style>
+    body {
+        background-color: #121212;
+        color: white;
+    }
+
+    .details-container {
+        background: #1e1e1e;
+        border-radius: 15px;
+        padding: 30px;
+        margin-top: 50px;
+        border: 1px solid #333;
+    }
+
+    .tattoo-image {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+        border: 2px solid #ff0055;
+    }
+
+    .badge-category {
+        background-color: #ff0055;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+
+    .price-tag {
+        font-size: 1.5rem;
+        color: #00ff88;
+        font-weight: bold;
+    }
+
+    .description-box {
+        margin-top: 20px;
+        line-height: 1.6;
+        color: #ccc;
+        font-style: italic;
+    }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 details-container">
+            <div class="row">
+                <!-- Снимка -->
+                <div class="col-md-6 text-center">
+                    @if (!string.IsNullOrEmpty(Model.ImageURL))
+                    {
+                        <img src="@Model.ImageURL" class="tattoo-image" alt="@Model.Name" />
+                    }
+                    else
+                    {
+                        <img src="/images/no-image.png" class="tattoo-image" alt="Няма снимка" />
+                    }
+                </div>
+
+                <!-- Информация -->
+                <div class="col-md-6">
+                    <span class="badge-category">@Model.Categories?.Name</span>
+                    <h1 class="mt-3">@Model.Name</h1>
+                    <p class="price-tag">Цена: @Model.Price лв.</p>
+                    <p><strong>Размер:</strong> @Model.Size</p>
+
+                    @* <div class="description-box">
+                        <h5>Описание:</h5>
+                        <p>Няма предоставено описание за този модел.</p>
+                    </div> *@
+
+                    <div class="mt-5">
+                        <!-- Линк към резервацията, който прехвърля Id-то на татуировката -->
+                        <a asp-controller="Bookings" asp-action="Create" asp-route-tattooModelId="@Model.ID" class="btn btn-danger btn-lg">Запиши час за този модел</a>
+                        <hr />
+                        <a asp-action="Index" class="text-muted">Назад към каталога</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

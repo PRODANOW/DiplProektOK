@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ASPzaMastilo</title>
+    <script type="importmap"></script>
+    <!-- Постави това вътре в <head> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #111111; /* Дълбоко черно */
+            --accent-color: #E63946; /* Артистично червено за акцент */
+            --text-light: #F8F9FA; /* Светъл текст */
+            --text-dark: #212529; /* Тъмен текст */
+            --bg-light: #FFFFFF; /* Бял фон */
+            --bg-grey: #F4F4F4; /* Сив фон за секции */
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .tattoo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+        /* Ефект за бутоните в каталога */
+        .tattoo-card a:hover {
+            opacity: 0.8;
+        }
+
+        /* Стил за логото в хедъра */
+        .navbar-brand {
+            font-family: 'Oswald', sans-serif !important;
+        }
+
+            .navbar-brand img {
+                transition: transform 0.3s ease;
+            }
+
+            .navbar-brand:hover img {
+                transform: scale(1.1); /* Логото леко се уголемява, когато минеш с мишката отгоре */
+            }
+    </style>
+</head>
+<body>
+    <header style="background: var(--bg-light); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px;">
+
+            <!-- Лого -->
+            <a class="navbar-brand d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                <!-- Логото -->
+                <img src="~/images/logo.png.png" alt="Logo" style="height: 50px; width: auto; margin-right: 10px;">
+
+                <!-- Текстът до него (по желание можеш да го изтриеш, ако логото ти стига) -->
+                <span class="fw-bold" style="letter-spacing: 1px; color: white;">MASTILO</span>
+            </a>
+
+            <!-- Меню -->
+            <nav>
+                <ul style="list-style: none; display: flex; gap: 30px; margin: 0; padding: 0;">
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index" style="color: var(--text-dark); font-weight: 600;">НАЧАЛО</a></li>
+                    <li><a asp-area="" asp-controller="TattooModels" asp-action="Index" style="color: var(--text-dark); font-weight: 600;">КАТАЛОГ</a></li>
+                    <li><a asp-area="" asp-controller="Bookings" asp-action="Create" style="color: var(--text-dark); font-weight: 600;">ЗАПИШИ ЧАС</a></li>
+                    <li><a asp-area="" asp-controller="Contacs" asp-action="Index" style="color: var(--text-dark); font-weight: 600;">КОНТАКТИ</a></li>
+                </ul>
+            </nav>
+
+            <!-- Бутон за Вход (Partial View за Identity) -->
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <partial name="_LoginPartial" />
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <main role="main">
+            @RenderBody()
+        </main>
+
+        <footer style="background: var(--primary-color); color: white; padding: 40px 0; margin-top: 50px; text-align: center;">
+            <div class="container">
+                <p>&copy; 2026 - ASPzaMastilo Studio. Всички права запазени.</p>
+            </div>
+        </footer>
+
+       @*  @await RenderSectionAsync("Scripts", required: false) *@
+    </div>
+
+   @*  <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - ASPzaMastilo - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer> *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

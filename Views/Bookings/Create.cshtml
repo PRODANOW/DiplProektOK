@@ -1,0 +1,83 @@
+﻿@model ASPzaMastilo.Data.Booking
+
+@{
+    ViewData["Title"] = "Запази час";
+}
+
+<style>
+    body {
+        background-color: #1a1a1a;
+        color: #fff;
+    }
+
+    .booking-box {
+        background: #252525;
+        padding: 25px;
+        border-radius: 10px;
+        border: 1px solid #ff0055;
+    }
+
+    .text-danger {
+        color: #ff0055 !important;
+    }
+
+    .btn-primary {
+        background-color: #ff0055;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #cc0044;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5 booking-box">
+            <h2 class="text-center">@ViewData["Title"]</h2>
+            <hr />
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                @* <div class="form-group mb-3">
+                    <label asp-for="ClientName" class="control-label">Име на клиента</label>
+                    <input asp-for="ClientName" class="form-control" />
+                    <span asp-validation-for="ClientName" class="text-danger"></span>
+                </div> *@
+
+                <div class="form-group mb-3">
+                    <label asp-for="DateRegister" class="control-label">Дата и час</label>
+                    <input asp-for="DateRegister" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="DateRegister" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label asp-for="TattooModelId" class="control-label">Модел татуировка</label>
+                    @if (ViewBag.TattooModelId != null)
+                    {
+                        <select asp-for="TattooModelId" class="form-control" asp-items="ViewBag.TattooModelId">
+                            <option value="">-- Избери от каталога --</option>
+                        </select>
+                    }
+                    else
+                    {
+                        <span class="text-danger">Tattoo model list is not available.</span>
+                    }
+                    <span asp-validation-for="TattooModelId" class="text-danger"></span>
+                </div>
+
+
+                <div class="d-grid gap-2">
+                    <input type="submit" value="ПОТВЪРДИ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-outline-light btn-sm">Към списъка</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
